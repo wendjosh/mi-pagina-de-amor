@@ -1,0 +1,323 @@
+
+/* =====================================
+   PÁGINA DE AMOR - JIMMY & WENDY
+   Diseño romántico profesional
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #54243b;
+    background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff7fa);
+    overflow-x: hidden;
+}
+
+/* FONDO DE CORAZONES */
+
+#fondoCorazones {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.burbuja {
+    position: absolute;
+    bottom: -70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+    box-shadow: 0 5px 20px rgba(255, 65, 130, .15);
+    font-size: 22px;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: flotar 9s linear forwards;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.explosion {
+    position: absolute;
+    pointer-events: none;
+    font-size: 24px;
+    animation: explotar .7s ease-out forwards;
+}
+
+@keyframes explotar {
+    0% {
+        transform: scale(.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #c72d68;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 75vh;
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 10px 22px;
+    margin-bottom: 25px;
+    border-radius: 30px;
+    background: white;
+    color: #d63375;
+    box-shadow: 0 5px 20px rgba(180, 40, 100, .1);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 85px);
+    line-height: 1.1;
+    color: #b51f5a;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 20px rgba(255, 80, 140, .15);
+}
+
+.hero h1 span {
+    color: #ed6599;
+}
+
+.descripcion {
+    max-width: 650px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #795268;
+    margin-bottom: 35px;
+}
+
+/* BOTÓN DE AMOR */
+
+.boton-amor {
+    padding: 18px 35px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4f91, #c51b61);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(197, 27, 97, .3);
+    transition: .3s ease;
+    animation: latido 2s infinite;
+}
+
+.boton-amor:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(197, 27, 97, .4);
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+/* CARTA SECRETA */
+
+.mensaje-secreto {
+    max-width: 750px;
+    width: 90%;
+    margin: 35px auto;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.85);
+    box-shadow: 0 15px 50px rgba(160, 50, 100, .15);
+    text-align: center;
+    line-height: 1.9;
+    animation: aparecer .8s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.mensaje-secreto[hidden] {
+    display: none;
+}
+
+.mensaje-secreto h2 {
+    color: #c51b61;
+    margin-bottom: 20px;
+}
+
+.sobre {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.firma {
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #c51b61;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GALERÍA */
+
+.galeria {
+    padding: 80px 8%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.galeria h2 {
+    font-size: 38px;
+    color: #b51f5a;
+    margin-bottom: 15px;
+}
+
+.galeria p {
+    color: #795268;
+    margin-bottom: 40px;
+}
+
+.fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.fotos img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 7px solid white;
+    box-shadow: 0 10px 30px rgba(160, 50, 100, .15);
+    transition: .4s ease;
+}
+
+.fotos img:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(160, 50, 100, .25);
+}
+
+/* MENSAJE FINAL */
+
+.final {
+    padding: 70px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.45);
+    position: relative;
+    z-index: 1;
+}
+
+.final h2 {
+    color: #c51b61;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.corazon-final {
+    font-size: 65px;
+    animation: latido 1.5s infinite;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #9b5876;
+    font-size: 14px;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .descripcion {
+        font-size: 16px;
+    }
+
+    .mensaje-secreto {
+        padding: 25px;
+    }
+
+    .galeria h2 {
+        font-size: 30px;
+    }
+
+    .fotos img {
+        height: 280px;
+    }
+}
+
